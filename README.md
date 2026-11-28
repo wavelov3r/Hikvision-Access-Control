@@ -1,4 +1,4 @@
-# Hikvision Access Control
+# <img src="custom_components/hikvision_access_control/brand/icon.png" width="80" height="80" style="vertical-align:middle;"> # Hikvision Access Control
 
 A native Home Assistant integration for Hikvision access controllers and door stations using ISAPI. It has been tested with the DS-K2604T and selected DS-KD8003 devices.
 
