@@ -1,0 +1,133 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Controllo accessi Hikvision",
+        "data": {
+          "host": "Indirizzo IP",
+          "port": "Porta",
+          "username": "Utente",
+          "password": "Password",
+          "https": "HTTPS"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Password non valida",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Credenziali non valide",
+      "cannot_connect": "Dispositivo non raggiungibile o senza API controllo accessi"
+    },
+    "abort": {
+      "already_configured": "Dispositivo già configurato",
+      "reauth_successful": "Password aggiornata"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "reader_entry": {"name": "Lettore porta {door} (entrata)"},
+      "reader_exit": {"name": "Lettore porta {door} (uscita)"},
+      "tamper": {"name": "Antimanomissione"}
+    },
+    "sensor": {
+      "door_status": {"state": {"invalid": "Non valido", "sleep": "Riposo", "remain_open": "Sempre aperta", "remain_closed": "Sempre chiusa", "normal": "Normale"}},
+      "last_event": {"name": "Porte - Ultimo evento"},
+      "last_door": {"name": "Porte - Ultima porta"},
+      "last_authentication": {"name": "Porte - Ultimo accesso", "state": {"accepted": "Autorizzato", "rejected": "Rifiutato"}},
+      "last_access_user": {"name": "Porte - Ultimo utente"},
+      "last_input": {"name": "Porte - Ultimo input"},
+      "last_event_time": {"name": "Porte - Orario ultimo evento"},
+      "cards": {
+        "name": "Schede registrate"
+      },
+      "users": {
+        "name": "Utenti"
+      }
+    }
+  },
+  "services": {
+    "set_user": {
+      "name": "Crea o modifica utente",
+      "description": "Crea o aggiorna un utente con porte abilitate e PIN opzionale.",
+      "fields": {
+        "config_entry": {"name": "Controller"}, "employee_no": {"name": "Numero utente"},
+        "name": {"name": "Nome"}, "doors": {"name": "Porte"}, "pin": {"name": "PIN (max 8 cifre)"},
+        "valid_from": {"name": "Valido dal"}, "valid_to": {"name": "Valido fino al"},
+        "enabled": {"name": "Abilitato"}, "room": {"name": "Numero stanza (solo citofoni)"}
+      }
+    },
+    "delete_user": {"name": "Elimina utente", "description": "Elimina un utente dal dispositivo.", "fields": {
+      "config_entry": {"name": "Controller"}, "employee_no": {"name": "Numero utente"}
+    }},
+    "add_card": {"name": "Associa scheda", "description": "Associa una scheda a un utente.", "fields": {
+      "config_entry": {"name": "Controller"}, "employee_no": {"name": "Numero utente"}, "card_no": {"name": "Numero scheda"}
+    }},
+    "delete_card": {"name": "Elimina scheda", "description": "Elimina una scheda dal dispositivo.", "fields": {
+      "config_entry": {"name": "Controller"}, "card_no": {"name": "Numero scheda"}
+    }},
+    "open_door": {"name": "Comando porta", "description": "Invia un comando porta al dispositivo.", "fields": {
+      "config_entry": {"name": "Controller"}, "door": {"name": "Porta"}, "command": {"name": "Comando"}
+    }},
+    "get_event_log": {"name": "Log eventi", "description": "Restituisce gli ultimi eventi ricevuti, anche quelli non inoltrati.", "fields": {
+      "config_entry": {"name": "Controller"}, "limit": {"name": "Quanti"}
+    }},
+    "export_users": {"name": "Esporta utenti e schede", "description": "Restituisce utenti e schede; i PIN non sono leggibili dal dispositivo.", "fields": {
+      "config_entry": {"name": "Dispositivo"}, "employee_nos": {"name": "Solo questi utenti (vuoto = tutti)"}
+    }},
+    "import_users": {"name": "Importa utenti e schede", "description": "Crea o aggiorna utenti e schede da un elenco.", "fields": {
+      "config_entry": {"name": "Dispositivo"}, "users": {"name": "Utenti"}
+    }},
+    "copy_users": {"name": "Copia utenti e schede tra dispositivi", "description": "Copia utenti e schede; i PIN non si possono copiare.", "fields": {
+      "source": {"name": "Dispositivo di origine"}, "target": {"name": "Dispositivo di destinazione"}, "employee_nos": {"name": "Solo questi utenti (vuoto = tutti)"}
+    }}
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Impostazioni eventi",
+        "menu_options": {
+          "source": "Sorgente eventi e porta SDK",
+          "forward": "Scegli eventi da inoltrare a Home Assistant",
+          "rename": "Rinomina un evento"
+        }
+      },
+      "source": {
+        "title": "Sorgente eventi",
+        "description": "L'SDK è disponibile solo su Linux x86_64. Le altre funzioni continuano a usare ISAPI.",
+        "data": {"event_source": "Sorgente eventi", "sdk_port": "Porta SDK"}
+      },
+      "forward": {
+        "title": "Eventi inoltrati",
+        "description": "Solo gli eventi selezionati generano l'evento Home Assistant e aggiornano \"Ultimo evento\". Tutti restano nel log.",
+        "data": {
+          "events": "Eventi"
+        }
+      },
+      "rename": {
+        "title": "Rinomina evento",
+        "data": {
+          "event": "Evento"
+        }
+      },
+      "rename_edit": {
+        "title": "Evento {code}",
+        "description": "Nome originale: {original}. Lascia vuoto per ripristinarlo.",
+        "data": {
+          "name": "Nome",
+          "forward": "Inoltra a Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "sdk_unsupported": "Questa versione dell'SDK richiede Linux x86_64.",
+      "sdk_missing": "Librerie SDK non trovate."
+    },
+    "abort": {
+      "no_events": "Nessun evento ancora ricevuto: riprova dopo il primo evento."
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hikvision access control",
+        "data": {
+          "host": "IP address",
+          "port": "Port",
+          "username": "Username",
+          "password": "Password",
+          "https": "HTTPS"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Invalid password",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid credentials",
+      "cannot_connect": "Device unreachable or without access-control API"
+    },
+    "abort": {
+      "already_configured": "Device already configured",
+      "reauth_successful": "Password updated"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "reader_entry": {"name": "Door {door} reader (entry)"},
+      "reader_exit": {"name": "Door {door} reader (exit)"},
+      "tamper": {"name": "Tamper"}
+    },
+    "sensor": {
+      "door_status": {"state": {"invalid": "Invalid", "sleep": "Sleep", "remain_open": "Always open", "remain_closed": "Always closed", "normal": "Normal"}},
+      "last_event": {"name": "Doors - Last event"},
+        "last_door": {"name": "Doors - Last door"},
+      "last_authentication": {"name": "Doors - Last access", "state": {"accepted": "Accepted", "rejected": "Rejected"}},
+      "last_access_user": {"name": "Doors - Last user"},
+      "last_input": {"name": "Doors - Last input"},
+      "last_event_time": {"name": "Doors - Last event time"},
+      "cards": {
+        "name": "Enrolled cards"
+      },
+      "users": {
+        "name": "Users"
+      }
+    }
+  },
+  "services": {
+    "set_user": {
+      "name": "Create or edit user",
+      "description": "Create or update a user with door permissions and an optional PIN.",
+      "fields": {
+        "config_entry": {"name": "Controller"}, "employee_no": {"name": "Employee ID"},
+        "name": {"name": "Name"}, "doors": {"name": "Doors"}, "pin": {"name": "PIN (up to 8 digits)"},
+        "valid_from": {"name": "Valid from"}, "valid_to": {"name": "Valid until"},
+        "enabled": {"name": "Enabled"}, "room": {"name": "Room number (intercom only)"}
+      }
+    },
+    "delete_user": {"name": "Delete user", "description": "Delete a user from the device.", "fields": {
+      "config_entry": {"name": "Controller"}, "employee_no": {"name": "Employee ID"}
+    }},
+    "add_card": {"name": "Add card", "description": "Assign a card to a user.", "fields": {
+      "config_entry": {"name": "Controller"}, "employee_no": {"name": "Employee ID"}, "card_no": {"name": "Card number"}
+    }},
+    "delete_card": {"name": "Delete card", "description": "Delete a card from the device.", "fields": {
+      "config_entry": {"name": "Controller"}, "card_no": {"name": "Card number"}
+    }},
+    "open_door": {"name": "Door command", "description": "Send a door command to the device.", "fields": {
+      "config_entry": {"name": "Controller"}, "door": {"name": "Door"}, "command": {"name": "Command"}
+    }},
+    "get_event_log": {"name": "Event log", "description": "Return recent received events, including those not forwarded.", "fields": {
+      "config_entry": {"name": "Controller"}, "limit": {"name": "Number of events"}
+    }},
+    "export_users": {"name": "Export users and cards", "description": "Return users and cards; PINs cannot be read from devices.", "fields": {
+      "config_entry": {"name": "Device"}, "employee_nos": {"name": "Only these users (empty means all)"}
+    }},
+    "import_users": {"name": "Import users and cards", "description": "Create or update users and cards from a list.", "fields": {
+      "config_entry": {"name": "Device"}, "users": {"name": "Users"}
+    }},
+    "copy_users": {"name": "Copy users and cards between devices", "description": "Copy users and cards; PINs cannot be copied.", "fields": {
+      "source": {"name": "Source device"}, "target": {"name": "Target device"}, "employee_nos": {"name": "Only these users (empty means all)"}
+    }}
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Event settings",
+        "menu_options": {
+          "source": "Event source and SDK port",
+          "forward": "Choose events forwarded to Home Assistant",
+          "rename": "Rename an event"
+        }
+      },
+      "source": {
+        "title": "Event source",
+        "description": "The SDK is available only on Linux x86_64. Other functions continue to use ISAPI.",
+        "data": {"event_source": "Event source", "sdk_port": "SDK port"}
+      },
+      "forward": {
+        "title": "Forwarded events",
+        "description": "Only selected events fire the Home Assistant event and update \"Last event\". All are kept in the log.",
+        "data": {
+          "events": "Events"
+        }
+      },
+      "rename": {
+        "title": "Rename event",
+        "data": {
+          "event": "Event"
+        }
+      },
+      "rename_edit": {
+        "title": "Event {code}",
+        "description": "Original name: {original}. Leave empty to restore it.",
+        "data": {
+          "name": "Name",
+          "forward": "Forward to Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "sdk_unsupported": "This SDK version requires Linux x86_64.",
+      "sdk_missing": "SDK libraries were not found."
+    },
+    "abort": {
+      "no_events": "No events received yet: retry after the first event."
+    }
+  }
+}

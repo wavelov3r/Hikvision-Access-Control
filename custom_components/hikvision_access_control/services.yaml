@@ -1,0 +1,46 @@
+set_user:
+  fields:
+    config_entry: {selector: {config_entry: {integration: hikvision_access_control}}}
+    employee_no: {required: true, example: "20000001", selector: {text: {}}}
+    name: {required: true, selector: {text: {}}}
+    doors: {required: true, example: "[1, 2]", selector: {object: {}}}
+    pin: {selector: {text: {type: password}}}
+    valid_from: {example: "2026-01-01T00:00:00", selector: {text: {}}}
+    valid_to: {example: "2030-12-31T23:59:59", selector: {text: {}}}
+    enabled: {default: true, selector: {boolean: {}}}
+    room: {selector: {text: {}}}
+delete_user:
+  fields:
+    config_entry: {selector: {config_entry: {integration: hikvision_access_control}}}
+    employee_no: {required: true, selector: {text: {}}}
+add_card:
+  fields:
+    config_entry: {selector: {config_entry: {integration: hikvision_access_control}}}
+    employee_no: {required: true, selector: {text: {}}}
+    card_no: {required: true, selector: {text: {}}}
+delete_card:
+  fields:
+    config_entry: {selector: {config_entry: {integration: hikvision_access_control}}}
+    card_no: {required: true, selector: {text: {}}}
+open_door:
+  fields:
+    config_entry: {selector: {config_entry: {integration: hikvision_access_control}}}
+    door: {required: true, selector: {number: {min: 1, max: 8}}}
+    command: {default: open, selector: {select: {options: [open, close, alwaysOpen, alwaysClose]}}}
+get_event_log:
+  fields:
+    config_entry: {selector: {config_entry: {integration: hikvision_access_control}}}
+    limit: {default: 50, selector: {number: {min: 1, max: 200}}}
+export_users:
+  fields:
+    config_entry: {selector: {config_entry: {integration: hikvision_access_control}}}
+    employee_nos: {example: '["1", "2"]', selector: {object: {}}}
+import_users:
+  fields:
+    config_entry: {selector: {config_entry: {integration: hikvision_access_control}}}
+    users: {required: true, example: '[{"employee_no": "1", "name": "Mario", "doors": [1], "cards": ["12345678"]}]', selector: {object: {}}}
+copy_users:
+  fields:
+    source: {required: true, selector: {config_entry: {integration: hikvision_access_control}}}
+    target: {required: true, selector: {config_entry: {integration: hikvision_access_control}}}
+    employee_nos: {selector: {object: {}}}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+custom_components/hikvision_access_control/lib-amd64/
+custom_components/hikvision_access_control/lib-aarch64/
+custom_components/hikvision_access_control/lib-amd64-6.1.11.40/
+custom_components/hikvision_access_control/runtime-glibc/
