@@ -91,6 +91,7 @@
         "title": "Event settings",
         "menu_options": {
           "source": "Event source and SDK port",
+          "sensors": "Sensor settings",
           "forward": "Choose events forwarded to Home Assistant",
           "rename": "Rename an event"
         }
@@ -99,6 +100,11 @@
         "title": "Event source",
         "description": "The SDK is available only on Linux x86_64. Other functions continue to use ISAPI.",
         "data": {"event_source": "Event source", "sdk_port": "SDK port"}
+      },
+      "sensors": {
+        "title": "Sensor settings",
+        "description": "Show authorized card descriptions in Last input. Applies to this device and its doors.",
+        "data": {"show_card_description": "Show card description in Last input"}
       },
       "forward": {
         "title": "Forwarded events",

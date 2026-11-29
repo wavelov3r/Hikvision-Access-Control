@@ -91,6 +91,7 @@
         "title": "Impostazioni eventi",
         "menu_options": {
           "source": "Sorgente eventi e porta SDK",
+          "sensors": "Impostazioni sensori",
           "forward": "Scegli eventi da inoltrare a Home Assistant",
           "rename": "Rinomina un evento"
         }
@@ -99,6 +100,11 @@
         "title": "Sorgente eventi",
         "description": "L'SDK è disponibile solo su Linux x86_64. Le altre funzioni continuano a usare ISAPI.",
         "data": {"event_source": "Sorgente eventi", "sdk_port": "Porta SDK"}
+      },
+      "sensors": {
+        "title": "Impostazioni sensori",
+        "description": "Mostra la descrizione delle schede autorizzate nel valore di Ultimo input. Si applica a questo dispositivo e alle sue porte.",
+        "data": {"show_card_description": "Mostra descrizione scheda in Ultimo input"}
       },
       "forward": {
         "title": "Eventi inoltrati",
