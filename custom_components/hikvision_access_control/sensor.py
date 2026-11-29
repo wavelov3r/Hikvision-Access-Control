@@ -8,7 +8,7 @@ from homeassistant.helpers.restore_state import ExtraStoredData, RestoreEntity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import AccessCoordinator
-from .const import CARD_DESCRIPTIONS, DOMAIN, DOOR_STATUS
+from .const import CARD_DESCRIPTIONS, CONF_SHOW_CARD_DESCRIPTION, DEFAULT_SHOW_CARD_DESCRIPTION, DOMAIN, DOOR_STATUS
 from .entity_ids import door_entity_id, suggested_entity_id
 
 
@@ -30,12 +30,12 @@ _LABELS = {
     "it": {
         "last_event": "Ultimo evento", "last_authentication": "Ultimo accesso",
         "last_access_user": "Ultimo utente", "last_input": "Ultimo input",
-        "last_event_time": "Orario ultimo evento", "status": "Stato",
+        "last_event_time": "Orario ultimo evento", "status": "Stato", "unknown_user": "Sconosciuto",
     },
     "en": {
         "last_event": "Last event", "last_authentication": "Last access",
         "last_access_user": "Last user", "last_input": "Last input",
-        "last_event_time": "Last event time", "status": "Status",
+        "last_event_time": "Last event time", "status": "Status", "unknown_user": "Unknown",
     },
 }
 
@@ -194,7 +194,7 @@ class LastDoorSensor(_RestoredEventSensor):
 
 _AUTH_SENSORS = {
     "last_authentication": ("last_authentication", "result", "mdi:shield-key-outline"),
-    "last_access_user": ("last_accepted_authentication", "user", "mdi:account-check"),
+    "last_access_user": ("last_authentication", "user", "mdi:account-check"),
     "last_input": ("last_authentication", "card", "mdi:card-account-details-outline"),
 }
 
@@ -214,12 +214,17 @@ class AuthenticationSensor(_RestoredEventSensor):
     def native_value(self):
         event = self._current()
         if event is None:
-            if (self._key != "last_input" or self._restored_value is None
-                    or self._restored_attributes.get("card") in (None, "")):
+            if self._key == "last_access_user" and self._restored_attributes.get("result") == "rejected":
+                return _label(self.coordinator, "unknown_user")
+            if (self._key != "last_input" or self._restored_attributes.get("card") in (None, "")):
                 return self._restored_value
             event = self._restored_attributes
+        if self._key == "last_access_user" and event.get("result") == "rejected":
+            return _label(self.coordinator, "unknown_user")
         value = event.get(self._field) if event else None
-        if self._key == "last_input" and event.get("result") == "accepted" and value not in (None, ""):
+        if (self._key == "last_input" and event.get("result") == "accepted" and value not in (None, "")
+                and self.coordinator.config_entry.options.get(
+                    CONF_SHOW_CARD_DESCRIPTION, DEFAULT_SHOW_CARD_DESCRIPTION)):
             card = str(value)
             descriptions = self.coordinator.hass.data[CARD_DESCRIPTIONS].descriptions
             description = descriptions.get(card)

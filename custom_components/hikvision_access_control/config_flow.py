@@ -10,7 +10,10 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_PORT, CONF_USERNAME
 
 from .api import AccessClient, ApiError, AuthError
-from .const import CONF_EVENT_SOURCE, CONF_HTTPS, CONF_SDK_PORT, DEFAULT_PORT, DEFAULT_SDK_PORT, DOMAIN
+from .const import (
+    CONF_EVENT_SOURCE, CONF_HTTPS, CONF_SDK_PORT, CONF_SHOW_CARD_DESCRIPTION,
+    DEFAULT_PORT, DEFAULT_SDK_PORT, DEFAULT_SHOW_CARD_DESCRIPTION, DOMAIN,
+)
 from .sdk_stream import SDK_DIR, sdk_supported
 
 
@@ -85,7 +88,15 @@ class HikAccessOptionsFlow(OptionsFlow):
         return self.hass.data[DOMAIN][self.config_entry.entry_id].catalog
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        return self.async_show_menu(step_id="init", menu_options=["source", "forward", "rename"])
+        return self.async_show_menu(step_id="init", menu_options=["source", "sensors", "forward", "rename"])
+
+    async def async_step_sensors(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        if user_input is not None:
+            return self.async_create_entry(data={**self.config_entry.options, **user_input})
+        return self.async_show_form(step_id="sensors", data_schema=vol.Schema({
+            vol.Required(CONF_SHOW_CARD_DESCRIPTION, default=self.config_entry.options.get(
+                CONF_SHOW_CARD_DESCRIPTION, DEFAULT_SHOW_CARD_DESCRIPTION)): bool,
+        }))
 
     async def async_step_source(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}

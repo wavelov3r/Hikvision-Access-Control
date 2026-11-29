@@ -377,6 +377,8 @@ async def _async_options_updated(hass: HomeAssistant, entry: ConfigEntry) -> Non
                entry.options.get(CONF_SDK_PORT, DEFAULT_SDK_PORT))
     if current != coordinator._event_source_options:
         await hass.config_entries.async_reload(entry.entry_id)
+    else:
+        coordinator.async_update_listeners()
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
