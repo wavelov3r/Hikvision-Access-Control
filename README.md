@@ -1,4 +1,4 @@
-# <img src="custom_components/hikvision_access_control/brand/icon.png" width="80" height="80" style="vertical-align:middle;"> # Hikvision Access Control
+# Hikvision Access Control
 
 A native Home Assistant integration for Hikvision access controllers and door stations using ISAPI. It has been tested with the DS-K2604T and selected DS-KD8003 devices.
 
@@ -63,6 +63,8 @@ actions:
 The event can contain `config_entry_id`, `device`, `result` (`accepted` or `rejected`), `user`, `employee_no`, `card`, `door`, `door_name`, `reader`, `time`, `code`, `major`, and `minor`. Not every device sends every field. Card values are strings so leading zeroes are preserved when the device provides them.
 
 `accepted` means that authentication succeeded; it does not prove that the physical door opened. A rejected attempt does not by itself prove an intrusion. Test the actual payload in **Developer tools → Events** before creating security automations.
+
+For rejected attempts, the latest-user sensor displays **Unknown**, even if the device reports a user; the original event attributes remain unchanged. In **Configure → Sensor settings**, choose whether the latest-input sensor displays the saved description alongside an authorized card code. This per-device setting also applies to its door sensors and defaults to enabled. Rejected codes are displayed without descriptions.
 
 > Card fields may contain PINs. They can be stored in sensor states, attributes, event logs, recorder history, and backups. Restrict access to Home Assistant and review recorder settings accordingly.
 
